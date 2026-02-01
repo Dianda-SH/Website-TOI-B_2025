@@ -1,0 +1,395 @@
+html {
+  scroll-behavior: smooth;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Orbitron',sans-serif}
+body{background:#0b0b0b;color:white}
+
+/* HERO */
+.hero{
+  height:100vh;
+background: url("img/irtach.png") center/cover no-repeat;
+
+  position:relative;
+}
+.hero::after{
+      display:none;
+}
+  /* content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(139,0,0,0.7); */
+/* } */
+
+/* NAV */
+nav{
+  position:relative;
+  z-index:2;
+  display:flex;
+  justify-content:space-between;
+  padding:20px 8%;
+}
+.logo{font-weight:900;font-size:22px}
+nav ul{display:flex;gap:30px;list-style:none;font-size:14px}
+.beta{border:2px solid white;background:none;color:white;padding:8px 18px}
+
+/* HERO TEXT */
+.hero-content{
+  position:relative;
+  z-index:2;
+  top:25%;
+  left:8%;
+}
+.hero-content h1{font-size:120px;text-shadow:0 0 20px red}
+.cta{margin-top:15px;padding:10px 25px;background:red;border:none;color:white}
+
+/* FEATURES */
+.features{
+  padding:100px 8%;
+  text-align:center;
+  background:#111;
+}
+.cards{
+  margin-top:40px;
+  display:flex;
+  gap:30px;
+  justify-content:center;
+}
+.card{
+  background:#1a1a1a;
+  padding:30px;
+  width:300px;
+  border:1px solid red;
+  transition:.3s;
+}
+.card:hover{transform:translateY(-10px);box-shadow:0 0 20px red}
+
+/* MODES */
+.modes{
+  padding:100px 8%;
+  text-align:center;
+}
+.mode-box{
+  margin:20px auto;
+  padding:20px;
+  width:300px;
+  border:2px solid white;
+}
+
+/* FOOTER */
+footer{
+  padding:40px;
+  text-align:center;
+  background:#111;
+}
+
+.card, .mode-box{
+  opacity:0;
+  transform:translateY(50px);
+  transition:all .6s ease;
+}
+
+
+/* GALERI */
+.gallery{
+  padding:100px 8%;
+  text-align:center;
+  background:#111;
+}
+
+.gallery h2{
+  font-size:40px;
+  margin-bottom:10px;
+  color:red;
+}
+
+.gallery p{
+  margin-bottom:40px;
+  opacity:.7;
+}
+
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.gallery-grid img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:10px;
+  transition:.4s;
+  cursor:pointer;
+}
+
+.gallery-grid img:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px red;
+}
+
+.photo{
+  position:relative;
+}
+
+.caption{
+  margin-top:8px;
+  font-size:14px;
+  opacity:.8;
+}
+
+/* MODAL FULLSCREEN */
+.modal{
+  display:none;
+  position:fixed;
+  z-index:999;
+  padding-top:60px;
+  left:0; top:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.9);
+  text-align:center;
+}
+
+.modal-img{
+  max-width:80%;
+  max-height:70vh;
+  margin:auto;
+  display:block;
+  border-radius:10px;
+  box-shadow:0 0 25px red;
+}
+
+#modalCaption{
+  color:#ccc;
+  margin-top:15px;
+}
+
+.close{
+  position:absolute;
+  top:20px;
+  right:40px;
+  color:white;
+  font-size:40px;
+  cursor:pointer;
+}
+
+.modal-content{
+  max-width:90%;
+  margin:auto;
+}
+
+.info-panel{
+  margin-top:20px;
+  background:#111;
+  padding:20px;
+  border-radius:10px;
+  border:1px solid red;
+  text-align:left;
+  max-width:900px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.info-panel h2{
+  color:red;
+  margin-bottom:10px;
+}
+
+.info-panel p{
+  color:#ccc;
+  line-height:1.6;
+}
+
+/* ANGGOTA KELAS */
+.members{
+  padding:100px 8%;
+  text-align:center;
+  background:#0f0f0f;
+}
+
+.members h2{
+  font-size:40px;
+  color:red;
+  margin-bottom:10px;
+}
+
+.members p{
+  opacity:.7;
+  margin-bottom:50px;
+}
+
+/* .member-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:30px;
+} */
+
+.member-grid{
+  display:flex;
+  gap:25px;
+  overflow-x:auto;
+  padding-bottom:10px;
+  scroll-behavior:smooth;
+}
+
+/* Hilangkan scrollbar jelek */
+.member-grid::-webkit-scrollbar{
+  height:8px;
+}
+.member-grid::-webkit-scrollbar-thumb{
+  background:red;
+  border-radius:10px;
+}
+
+.member-card{
+  flex:0 0 auto;
+  width:220px;
+  background:#161616;
+  border:2px solid red;
+  border-radius:12px;
+  padding:20px;
+  scroll-snap-align:start;
+}
+
+
+/* .member-card{
+  min-width:200px;
+  flex-shrink:0;
+}
+ */
+
+/* .member-card{
+  background:#161616;
+  padding:25px;
+  border-radius:12px;
+  border:1px solid rgba(255,0,0,0.4);
+  transition:.3s;
+} */
+
+.member-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 20px red;
+}
+
+/* .member-card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:15px;
+  border:2px solid red;
+} */
+
+.member-card img{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:15px;
+  border:2px solid red;
+}
+
+.member-card h3{
+  margin-bottom:5px;
+}
+
+.member-card span{
+  font-size:13px;
+  opacity:.7;
+}
+
+.slider-controls{
+  text-align:right;
+  margin-bottom:15px;
+}
+
+.slider-controls button{
+  background:red;
+  border:none;
+  color:white;
+  padding:8px 14px;
+  margin-left:5px;
+  cursor:pointer;
+}
+
+.beta{
+  border:2px solid white;
+  padding:8px 18px;
+  color:white;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.beta:hover{
+  background:red;
+  border-color:red;
+}
+
+
+.social{
+  padding:100px 8%;
+  text-align:center;
+  background:#111;
+}
+
+.social h2{
+  font-size:40px;
+  color:red;
+  margin-bottom:10px;
+}
+
+.social p{
+  opacity:.7;
+  margin-bottom:50px;
+}
+
+.social-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+
+.social-box{
+  padding:30px;
+  border-radius:12px;
+  color:white;
+  text-decoration:none;
+  transition:.3s;
+  border:1px solid rgba(255,0,0,0.4);
+}
+
+.social-box h3{
+  margin-bottom:10px;
+}
+
+.social-box span{
+  font-size:14px;
+  opacity:.8;
+}
+
+/* Warna khas tiap medsos */
+.ig{background:linear-gradient(45deg,#833ab4,#fd1d1d,#fcb045);}
+.yt{background:#cc0000;}
+.tt{background:#000;border:1px solid #fff;}
+.wa{background:#25D366;color:#000;}
+
+.social-box:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 25px red;
+}
